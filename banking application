@@ -1,0 +1,99 @@
+import random
+
+class Bank:
+    
+    Holder_Details=[]   #   class
+    def create_new_Account(self):
+        print('*********** Welcome to Union Bank ***********')
+        new_Holder={}
+        new_Holder['Holder_name']=input('Enter Holder Name:')
+        new_Holder['Mobile']=input('Enter Mobile Number:')
+        new_Holder['Aadhar_Number']=input('Enter Aadhar Number:')
+        new_Holder['IFSCCODE']='IFSC05235'
+        data=random.randint(1000000000,99999999999)
+        new_Holder['Account_Number']=data
+
+        Type_of_Acc=input('Select Account Type saving/ zero:').lower()
+        while True:
+            if Type_of_Acc=='saving':
+                print('Your Account saving you have Deposite 1000 Rupees:')
+                s_acc=int(input('Deposite 1000 rupees:'))
+                if s_acc==1000:
+                    new_Holder['Sufficient_Balance']=s_acc
+                    break
+                
+                else:
+                    print('=== Please Deposite 1000 rupees then only your Account Created! ===')
+
+            if Type_of_Acc=='zero':
+                print('Your Account zero you have Deposite 500 Rupees:')
+                s_acc=int(input('Deposite 500 rupees:'))
+                if s_acc==500:
+                    new_Holder['Sufficient_Balance']=s_acc
+                    break
+                
+                else:
+                    print('=== Please Deposite 500 rupees then only your Account Created! ===')
+
+        Bank.Holder_Details.append(new_Holder)
+        print(Bank.Holder_Details)
+
+    def Deposit(self):
+        s1=input('Enter Holder Name:')
+        s2=int(input('Enter Account_Number:'))
+        s3=int(input('Enter Deposit money:'))
+        for x in Bank.Holder_Details:
+            if x['Holder_name']==s1 and x['Account_Number']==s2:
+                result=x.get('Sufficient_Balance')
+                x['Sufficient_Balance']=result+s3
+        print(Bank.Holder_Details)
+
+    def With_Draw(self):    
+        p1=input('Enter Holder Name:')
+        p2=int(input('Enter Account_number:'))
+        p3=int(input('Enter With_Draw money:'))
+        for x in Bank.Holder_Details:
+            if x['Holder_name']==p1 and x['Account_Number']==p2:
+                result=x.get('Sufficient_Balance')
+                x['Sufficient_Balance']=result-p3
+                
+        print(Bank.Holder_Details)
+
+    def Details(self):
+        t1=input('Enter Holder Name:')
+        t2=int(input('Enter Account_number:'))
+        for x in Bank.Holder_Details:
+            if x['Holder_name']==t1 and x['Account_Number']==t2:
+                for a,b in x.items():
+                    print(a,'==',b)
+    
+    def Check_Balance(self):
+        v1=input('Enter Holder Name:')
+        v2=int(input('Enter Account_number:'))
+        for x in Bank.Holder_Details:
+            if x['Holder_name']==v1 and x['Account_Number']==v2:
+                print('Balance:',x['Sufficient_Balance'])
+
+obj=Bank()
+while True:
+    print('''1) for create new Account
+          2) for deposit 
+          3) for With_Draw
+          4) for Details
+          5) for Check_Balance
+          6) break''')
+    m=input('Choose options')
+    if m=='1':
+        obj.create_new_Account()
+    elif m=='2':
+        obj.Deposit()
+    elif m=='3':
+        obj.With_Draw()
+    elif m=='4':
+        obj.Details()
+    elif m=='5':
+        obj.Check_Balance()
+    elif m=='6':
+        break
+        
+        
